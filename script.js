@@ -138,3 +138,15 @@ function scheduler(){
         currentStep=(currentStep+1)%steps;
     }
 }
+playButton.addEventListener("click",async()=>{
+    if(isPlaying) return;
+    await audioContext.resume();
+    if(isPlaying) return;
+    isPlaying=true;
+    currentStep=0;
+    nextStepTime=audioContext.currentTime;
+    scheduler();
+    timerID=setInterval(scheduler,25);
+    playButton.textContent="Playing...";
+    playButton.classList.add("playing");
+});
