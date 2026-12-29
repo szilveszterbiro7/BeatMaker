@@ -56,3 +56,13 @@ instruments.forEach((instrument,rowIndex)=>{
     }
     grid.appendChild(row)
 })
+const clearButton=document.getElementById("clear")
+clearButton.addEventListener("click",()=>{
+    pattern.forEach(row=>{
+        row.fill(false);
+    });
+    document.querySelectorAll(".step").forEach(button=>{
+        button.classList.remove("active");
+        button.setAttribute("aria-pressed","false");
+    });
+});
