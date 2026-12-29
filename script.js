@@ -66,3 +66,39 @@ clearButton.addEventListener("click",()=>{
         button.setAttribute("aria-pressed","false");
     });
 });
+const playButton=document.getElementById("play");
+const stopButton=document.getElementById("stop");
+const kitSelector=document.getElementById("kit");
+const audioContext=new AudioContext();
+const soundBuffers={};
+const activeSounds=new Set();
+let isPlaying=false;
+let currentStep=0;
+let nextStepTime=0;
+let timerID;
+async function loadSound(){
+    const kits=["sub","club","studio"];
+    for(const kit of kits){
+        soundBuffers[kit]={};
+        for(const instrument of instruments){
+            const path=`sounds/${kit}/${instrument.sound}.wav`;
+            const response=await fetch(path);
+            if(!response.ok){
+                throw new Error("Cannot load "+path);
+            }
+            const data=await response.arrayBuffer();
+            const buffer=await audioContext.decodeAudioData(data);
+            soundBuffers[kit][instrument.sound]=buffer;
+        }
+    }
+    console.log("All sounds loaded")
+}
+playButton.disabled=true;
+playButton.textContent="Loading...";
+loadSounds().then(()=>{
+    playButton.disabled=false;
+    playButton.textContent="▶ Play";
+}).catch(error=>{
+    console.error(error);
+    playButton.textContent="Loading error";
+});
