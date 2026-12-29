@@ -67,3 +67,54 @@ select{
 select:hover{
     border-color:var(--accent);
 }
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    background-color:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:20px;
+}
+.controls,.actions{
+    display:flex;
+    gap:10px;
+}
+button{
+    background-color:#242731;
+    color:white;
+    border:1px solid transparent;
+    border-radius:8px;
+    padding:13px 22px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.15s;
+}
+button:hover{
+    background-color:#353946;
+}
+button:active{
+    transform:scale(0.95);
+}
+#play{
+    background-color:var(--accent);
+    color:#101010;
+}
+#play:hover{
+    box-shadow:0 0 20px #a3ff1240;
+    background-color:#b7ff47;
+}
+#clear{
+    color:#680000;
+    border-color:#680000;
+    background-color:#f5444c80
+}
+#clear:hover{
+    color:#ff6262;
+    border-color:#ff6262;
+    background-color:#ff626246;
+}
