@@ -109,7 +109,7 @@ button:active{
     background-color:#b7ff47;
 }
 #clear{
-    color:#680000;
+    color:#3b0000;
     border-color:#680000;
     background-color:#f5444c80
 }
@@ -136,4 +136,20 @@ input[type="range"]{
     font-weight:bold;
     color:var(--accent);
     min-width:50px;
+}
+.sequencer{
+    background-color:var(--panel);
+    border: 1px solid var(--border);
+    border-radius:16px;
+    padding:25px;
+    min-height:420px;
+    overflow-x:auto;
+}
+footer{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    color:var(--secondary);
+    font-size:11px;
+    letter-spacing:2px;
 }
