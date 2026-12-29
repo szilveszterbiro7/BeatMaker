@@ -102,3 +102,39 @@ loadSounds().then(()=>{
     console.error(error);
     playButton.textContent="Loading error";
 });
+function playSound(sound,time){
+    const kits=kitSelector.value;
+    const buffer=soundBuffers[kit]?.[sound];
+    if(!buffer) return;
+    const source=audioContext.createBufferSource();
+    const gain=audioContext.createGain();
+    source.buffer=buffer;
+    gain.gain.value=0.5;
+    source.connect(gain);
+    gain.connect(audioContext.destination);
+    activeSounds.add(source);
+    source.onended=()=>{
+        activeSounds.delete(source);
+    };
+    source.start(time);
+}
+function playStep(step,time){
+    instruments.forEach((instrument,rowIndex)=>{
+        if(pattern[rowIndex][step]){
+            playSound(instrument.sound,time);
+        }
+    });
+}
+const scheduledSteps=[];
+function scheduler(){
+    while(nextStepTime<audioContext.currentTime+0.1){
+        playStep(currentStep,nextStepTime);
+        scheduledSteps.push({
+            step:currentStep,
+            time:nextStepTime
+        });
+        const stepDuration=60/bpm/4;
+        nextStepTime+=stepDuration;
+        currentStep=(currentStep+1)%steps;
+    }
+}
