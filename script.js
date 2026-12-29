@@ -6,14 +6,14 @@ bpmSlider.addEventListener("input",()=>{
     bpmValue.textContent=bpm;
 });
 const instruments=[
-    {name:"Kick",sound:"kick",color:"#ff665e"},
-    {name:"Snare",sound:"snare",color:"#ff9f43"},
-    {name:"Hi-Hat",sound:"hihat",color:"#ffdc5e"},
-    {name:"Open Hat",sound:"openhat",color:"#a3ff12"},
-    {name:"Clap",sound:"clap",color:"#48dbab"},
-    {name:"Tom",sound:"tom",color:"#54a0ff"},
-    {name:"Rim",sound:"rim",color:"#a78bfa"},
-    {name:"Crash",sound:"crash",color:"#ff6bcb"}
+    {name:"Kick",sound:"kick",color:"#d46a61"},
+    {name:"Snare",sound:"snare",color:"#d99258"},
+    {name:"Hi-Hat",sound:"hihat",color:"#d6b85f"},
+    {name:"Open Hat",sound:"openhat",color:"#91b66a"},
+    {name:"Clap",sound:"clap",color:"#63b49c"},
+    {name:"Tom",sound:"tom",color:"#6398c9"},
+    {name:"Rim",sound:"rim",color:"#9982c5"},
+    {name:"Crash",sound:"crash",color:"#c7799e"}
 ];
 const steps=16;
 const grid=document.getElementById("grid");
@@ -227,3 +227,16 @@ function updateIndicator(){
     requestAnimationFrame(updateIndicator);
 }
 updateIndicator();
+const randomButton=document.getElementById("random");
+randomButton.addEventListener("click",()=>{
+    const buttons=document.querySelectorAll(".step");
+    pattern.forEach((row,rowIndex)=>{
+        row.forEach((step,i)=>{
+            const active=Math.random()<0.25;
+            pattern[rowIndex][i]=active;
+            const button=buttons[rowIndex*steps+i];
+            button.classList.toggle("active",active);
+            button.setAttribute("aria-pressed",active);
+        });
+    });
+});
