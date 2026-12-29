@@ -213,3 +213,25 @@ footer{
 .step.active:hover{
     filter:brightness(1.15);
 }
+.step.current-step{
+    background-color:#505563;
+    border-color:#858b9c;
+}
+.step.active.current-step{
+    background-color: var(--color);
+    border-color:white;
+    filter:brightness(1.35);
+    box-shadow:0 0 18px var(--color);
+}
+.step-number.current-step{
+    color:var(--accent);
+    font-weight:bold;
+    text-shadow:0 0 10px var(--accent);
+}
+#play.playing{
+    box-shadow:0 0 18px #a3ff1250;
+}
+button:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}

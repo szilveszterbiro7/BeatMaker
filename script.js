@@ -76,7 +76,7 @@ let isPlaying=false;
 let currentStep=0;
 let nextStepTime=0;
 let timerID;
-async function loadSound(){
+async function loadSounds(){
     const kits=["sub","club","studio"];
     for(const kit of kits){
         soundBuffers[kit]={};
@@ -103,7 +103,7 @@ loadSounds().then(()=>{
     playButton.textContent="Loading error";
 });
 function playSound(sound,time){
-    const kits=kitSelector.value;
+    const kit=kitSelector.value;
     const buffer=soundBuffers[kit]?.[sound];
     if(!buffer) return;
     const source=audioContext.createBufferSource();
@@ -155,7 +155,7 @@ stopButton.addEventListener("click", ()=>{
     clearInterval(timerID);
     currentStep=0;
     scheduledSteps.length=0;
-    activrSounds.forEach(source=>{
+    activeSounds.forEach(source=>{
         source.stop();
     });
     activeSounds.clear();
@@ -163,3 +163,26 @@ stopButton.addEventListener("click", ()=>{
     playButton.classList.remove("playing");
     clearHighLight();
 });
+function clearHighLight(){
+    document.querySelectorAll(".current-step").forEach(element=>{
+        element.classList.remove("current-step");
+    });
+}
+function highlightStep(step){
+    clearHighLight();
+    const rows=document.querySelectorAll(".instrument-row");
+    rows.forEach(row=>{
+        const buttons=row.querySelectorAll(".step");
+        buttons[step].classList.add("current-step");
+    });
+    stepNumbers.children[step].classList.add("current-step");
+}
+
+function updateIndicator(){
+    while(scheduledSteps.length>0 && scheduledSteps[0].time<=audioContext.currentTime){
+        const next=scheduledSteps.shift();
+        highlightStep(next.step);
+    }
+    requestAnimationFrame(updateIndicator);
+}
+updateIndicator();
