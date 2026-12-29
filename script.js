@@ -150,3 +150,16 @@ playButton.addEventListener("click",async()=>{
     playButton.textContent="Playing...";
     playButton.classList.add("playing");
 });
+stopButton.addEventListener("click", ()=>{
+    isPlaying=false;
+    clearInterval(timerID);
+    currentStep=0;
+    scheduledSteps.length=0;
+    activrSounds.forEach(source=>{
+        source.stop();
+    });
+    activeSounds.clear();
+    playButton.textContent="▶ Play";
+    playButton.classList.remove("playing");
+    clearHighLight();
+});
