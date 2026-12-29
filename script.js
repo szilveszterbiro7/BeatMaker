@@ -19,6 +19,8 @@ const steps=16;
 const grid=document.getElementById("grid");
 const stepNumbers=document.getElementById("step-numbers");
 const pattern=[];
+const volumes=new Array(instruments.length).fill(0.7);
+const muted=new Array(instruments.length).fill(false);
 for(let i=0; i<steps; i++){
     const number=document.createElement("div");
     number.classList.add("step-number");
@@ -35,7 +37,35 @@ instruments.forEach((instrument,rowIndex)=>{
     label.classList.add("instrument-name");
     label.textContent=instrument.name;
     label.style.color=instrument.color;
-    row.appendChild(label);
+    const instrumentControls=document.createElement("div");
+    instrumentControls.classList.add("instrument-controls");
+    label.addEventListener("click",async()=>{
+    await audioContext.resume();
+    playSound(instrument.sound,audioContext.currentTime);
+});
+const volumeSlider=document.createElement("input");
+    volumeSlider.type="range";
+    volumeSlider.min=0;
+    volumeSlider.max=100;
+    volumeSlider.value=70;
+    volumeSlider.classList.add("volume-slider");
+    volumeSlider.style.accentColor=instrument.color;
+    volumeSlider.setAttribute("aria-label",instrument.name+" volume");
+    volumeSlider.addEventListener("input",()=>{
+        volumes[rowIndex]=volumeSlider.value/100;
+    });
+    const muteButton=document.createElement("button");
+    muteButton.textContent="M";
+    muteButton.classList.add("mute-button");
+    muteButton.addEventListener("click",()=>{
+        muted[rowIndex]=!muted[rowIndex];
+        muteButton.classList.toggle("muted",muted[rowIndex]);
+        row.classList.toggle("muted-row",muted[rowIndex]);
+    });
+    instrumentControls.appendChild(label);
+    instrumentControls.appendChild(volumeSlider);
+    instrumentControls.appendChild(muteButton);
+    row.appendChild(instrumentControls);
     pattern.push([]);
     for(let i=0;i<steps;i++){
         const button=document.createElement("button");
@@ -70,6 +100,15 @@ const playButton=document.getElementById("play");
 const stopButton=document.getElementById("stop");
 const kitSelector=document.getElementById("kit");
 const audioContext=new AudioContext();
+const masterSlider=document.getElementById("master");
+const masterValue=document.getElementById("master-value");
+const masterGain=audioContext.createGain();
+masterGain.gain.value=0.7;
+masterGain.connect(audioContext.destination);
+masterSlider.addEventListener("input", ()=>{
+    masterGain.gain.value=masterSlider.value/100;
+    masterValue.textContent=masterSlider.value+"%";
+});
 const soundBuffers={};
 const activeSounds=new Set();
 let isPlaying=false;
@@ -106,12 +145,14 @@ function playSound(sound,time){
     const kit=kitSelector.value;
     const buffer=soundBuffers[kit]?.[sound];
     if(!buffer) return;
+    const index=instruments.findIndex(instrument=>instrument.sound===sound);
+    if(muted[index]) return;
     const source=audioContext.createBufferSource();
     const gain=audioContext.createGain();
     source.buffer=buffer;
-    gain.gain.value=0.5;
+    gain.gain.value=volumes[index]*0.7;
     source.connect(gain);
-    gain.connect(audioContext.destination);
+    gain.connect(masterGain);
     activeSounds.add(source);
     source.onended=()=>{
         activeSounds.delete(source);
