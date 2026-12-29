@@ -118,3 +118,22 @@ button:active{
     border-color:#ff6262;
     background-color:#ff626246;
 }
+.tempo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+input[type="range"]{
+    accent-color:var(--accent);
+    cursor:pointer;
+}
+#bpm{
+    width:160px;
+}
+#bpm-value{
+    font-family:monospace;
+    font-size:26px;
+    font-weight:bold;
+    color:var(--accent);
+    min-width:50px;
+}
