@@ -26,16 +26,12 @@ body{
     max-width:1200px;
 }
 header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
+     font-size:46px;
+    font-weight:900;
+    letter-spacing:-2px;
 }
 h1 span{
     color:var(--accent);
-    font-size:46px;
-    font-weight:900;
-    letter-spacing:-2px;
 }
 .branding p{
     color:var(--secondary);
@@ -152,4 +148,29 @@ footer{
     color:var(--secondary);
     font-size:11px;
     letter-spacing:2px;
+}
+#grid{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-width:850px;
+}
+.instrument-row{
+    display:grid;
+    grid-template-columns:110px repeat(16,1fr);
+    gap:8px;
+    align-items:center;
+}
+.instrument-name{
+    font-size:14px;
+    font-weight:bold;
+    letter-spacing:0.5px;
+}
+#step-numbers{
+    display:grid;
+    grid-template-columns:repeat(16,1fr);
+    gap:8px;
+    padding-left:118px;
+    margin-bottom:15px;
+    min-width:850px;
 }
