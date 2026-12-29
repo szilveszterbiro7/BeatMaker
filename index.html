@@ -1,5 +1,51 @@
 <!DOCTYPE html>
 <html lang=""en">
 <head>
-    
-</head></html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>BeatMaker</title>
+    <link rel="stylesheet" herf="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <div class="branding">
+                <h1>Beat<span>Maker</span></h1>
+                <p>ONLINE DRUM MACHINE</p>
+            </div>
+            <div class="kit-selector">
+                <label for="kit">DRUM KIT</label>
+                <select id="kit">
+                    <option value="sub">Sub</option>
+                    <option value="club">Club</option>
+                    <option value="studio">Studio</option>
+                </select>
+            </div>
+        </header>
+        <div class="toolbar">
+            <div class="controls">
+                <button id="play">▶ Play</button>
+                <button id="stop">■ Stop</button>
+            </div>
+            <div class="tempo">
+                <label>BPM</label>
+                <input type="range" id="bpm" min="60" max="200" value="120">
+                <span id="bpm-value">120</span>
+            </div>
+            <div class="actions">
+                <button id="random">Randomize</button>
+                <button id="clear">Clear</button>
+            </div>
+        </div>
+        <div class="sequencer">
+            <div id="step-numbers"></div>
+            <div id="grid"></div>
+        </div>
+        <footer>
+            <p>BeatMaker V1.0</p>
+            <p>16 STEPS - 8 TRACKS</p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
